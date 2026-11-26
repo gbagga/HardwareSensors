@@ -53,25 +53,33 @@ Powermetrics has different types of samplers like mentioned in table above.
 can take samplers as arguments, else defaults to   
 DEFAULT\_SAMPLERS \= \["smc", "cpu\_power", "gpu\_power", "thermal"\]
 
-python3 list\_keys.py  
-Or   
-python3 list\_keys.py smc,thermal
+```
+python3 list_keys.py
+OR
+python3 list_keys.py smc,thermal
+```
 
 **Output:**  
 The script outputs keys (e.g. smc.cpu\_die, thermal pressure, etc) that are available on the system for these samplers and can be used to log.
 
 **Step2:**   
 Call the shell script [poll.sh](http://poll.sh) along with the keys selected from step 1 and with time interval argument in seconds.   
-./poll.sh "thermal\_pressure,smc.cpu\_die,smc.fan" 5
+```
+./poll.sh "thermal_pressure,smc.cpu_die,smc.fan" 5
+```
 
 This will call log\_metrics.py which in turn calls sql\_log.py to log the data in sql lite db every 5 seconds.
 
 **Step3:**   
 Start the flask web server  
-cd server
-pip3 install -r requirements.txt
-python3 api\_server.py
 
-Open browser [http\://127.0.0.1:8000/](http://127.0.0.1:8000/)
+```
+cd server
+pip3 install -r requirements.txt 
+python3 api_server.py
+```
+
+
+Open browser(http://127.0.0.1:8000/)
 
 Note: SQL lite runs on WAL mode
