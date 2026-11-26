@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Metrics Data for Mac i7 Intel - Gaurav </title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <h3>Mac Metrics TimeSeries</h3>
+
+  <select id="metric"></select>
+  <select id="minutes">
+    <option value="5">Last 5 mins</option>
+    <option value="15" selected>Last 15 mins</option>
+    <option value="60">Last 60 mins</option>
+  </select>
+  <button onclick="refresh()">Refresh</button>
+  <span id="status"></span>
+
+  <canvas id="chart"></canvas>
+
+  <script>
+    const metricEl = document.getElementById("metric");
+    const minutesEl = document.getElementById("minutes");
+    const statusEl = document.getElementById("status");
+
+    const chart = new Chart(document.getElementById("chart"), {
+      type: "line",
+      data: {labels: [], datasets: [{label: "", data: []}]},
+      options: {animation: false}
+    });
+
+    async function refresh() {
+      const m = metricEl.value;
+      if (!m) return;
+      const res = await fetch(`/api/metricsdata?metric=${m}&minutes=${minutesEl.value}`);
+      const data = await res.json();
+
+      chart.data.labels = data.readings.map(r => new Date(r.timestamp).toLocaleTimeString());
+      chart.data.datasets[0].data = data.readings.map(r => r.value);
+      chart.data.datasets[0].label = `${data.label}`;
+      chart.update();
+
+    }
+
+    (async () => {
+      const res = await fetch("/api/metrics");
+      const data = await res.json();
+      metricEl.innerHTML = data.metrics.map(m => `<option value="${m.id}">${m.label}</option>`).join("");
+      metricEl.onchange = refresh;
+      minutesEl.onchange = refresh;
+      refresh();
+      setInterval(refresh, 5000);
+    })();
+  </script>
+</body>
+
+</html>
