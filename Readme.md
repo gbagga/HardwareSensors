@@ -65,6 +65,7 @@ The script outputs keys (e.g. smc.cpu\_die, thermal pressure, etc) that are avai
 **Step2:**   
 Call the shell script [poll.sh](http://poll.sh) along with the keys selected from step 1 and with time interval argument in seconds.   
 ```
+chmod +x poll.sh
 ./poll.sh "thermal_pressure,smc.cpu_die,smc.fan" 5
 ```
 
